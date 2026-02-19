@@ -437,7 +437,9 @@ const DataTable = <TData, TValue>({
                         key={header.id}
                         data-header-id={header.id}
                         style={{
-                          zIndex: TABLE_HEADER_Z_INDEX,
+                          zIndex: isLastRow
+                            ? TABLE_HEADER_Z_INDEX
+                            : TABLE_HEADER_Z_INDEX + 1,
                           ...getCommonPinningStyles({
                             column: header.column,
                             isHeader: true,
